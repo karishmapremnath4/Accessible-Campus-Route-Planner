@@ -1,0 +1,25 @@
+﻿Machine: Intel Core i7-12650H, Windows
+Compiler: g++ 16.2.0 (MSYS2)
+Flags: -std=c++17 -O2 -Wall -Wextra
+Repeats: 100 sweeps per measurement
+Repeats per measurement: 100
+
+15 buildings, 105 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   0.156       968      0.100       670           0
+NO_STAIRS                  0.103       968      0.101       674           0
+INDOOR_PREFERRED           0.115       967      0.114       765           0
+
+25 buildings, 300 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   0.576      4225      0.461      2601           0
+NO_STAIRS                  0.439      4224      0.461      2607           0
+INDOOR_PREFERRED           0.455      4235      0.573      3160           0
+
+39 buildings, 741 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   1.648     15300      1.807      8380           0
+NO_STAIRS                  1.885     15304      1.859      8400           0
+INDOOR_PREFERRED           1.755     15363      2.090     10619           0
+
+checksum 325809400.000
