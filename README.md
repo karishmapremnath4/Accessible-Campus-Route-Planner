@@ -59,18 +59,42 @@ no-route case is demonstrated:
 
 ## Tests
 
+Three test programs, 66 checks in total. Run them from the top of the
+repository.
+
 ```
-g++ -std=c++17 -Wall -Wextra -I src -o run_tests tests/tests.cpp src/graph.cpp src/dijkstra.cpp
+g++ -std=c++17 -Wall -Wextra -I src -o run_tests tests/tests.cpp src/graph.cpp src/dijkstra.cpp src/astar.cpp
 ./run_tests
 
-g++ -std=c++17 -Wall -Wextra -I src -o run_route_tests tests/test_dijkstra.cpp src/graph.cpp src/dijkstra.cpp
-./run_route_tests
+g++ -std=c++17 -Wall -Wextra -I src -o run_dijkstra_tests tests/test_dijkstra.cpp src/graph.cpp src/dijkstra.cpp src/astar.cpp
+./run_dijkstra_tests
+
+g++ -std=c++17 -Wall -Wextra -I src -o run_astar_tests tests/test_astar.cpp src/graph.cpp src/dijkstra.cpp src/astar.cpp
+./run_astar_tests
 ```
 
-Run both from the top of the repository. The first checks the loader,
-`MinHeap`, `DynamicArray` and the test data files. The second checks the
-routes Dijkstra returns. Each prints a line for every failed check and ends
-with a summary.
+`tests.cpp` checks the loader, `MinHeap`, `DynamicArray` and the test data
+files. `test_dijkstra.cpp` and `test_astar.cpp` check the routes each
+algorithm returns. `test_astar.cpp` also compares the two on every pair in
+all three datasets and confirms they give the same distance.
+
+## Reproducing the comparison
+
+```
+g++ -std=c++17 -O2 -Wall -Wextra -I src -o time_sweeps tools/time_sweeps.cpp src/graph.cpp src/dijkstra.cpp src/astar.cpp
+./time_sweeps
+```
+
+Build with `-O2`. Times from an unoptimised build are not comparable.
+
+One search is too fast to time, so each measurement runs every pair of
+buildings once and repeats that 100 times, then reports the average. It also
+reports how many buildings each algorithm took off its queue, and how many
+pairs the two disagreed on, which should be zero.
+
+Results from three runs are in `results/`. Times vary by 10 to 25 percent
+between runs, so use the averages. The explored counts are the same every
+run.
 
 ## Sample input and output
 
@@ -138,9 +162,10 @@ request for the other member to review before merging.
 
 ## Current progress
 
-Iteration 3. The program compiles, runs, and finds routes between any two
-campus buildings under three accessibility preferences. A* search and the
-comparison between the two algorithms are left for iteration 4.
+Iteration 4. The program compiles, runs, and finds routes between any two
+campus buildings under three accessibility preferences, using either
+Dijkstra's algorithm or A* search, and can run both on the same request and
+compare them.
 
 - [x] Problem definition, features, expected inputs and outputs
 - [x] Data structures selected and justified
@@ -153,9 +178,9 @@ comparison between the two algorithms are left for iteration 4.
 - [x] MinHeap, accessibility preferences and the A* heuristic
 - [x] Tests for the loader, MinHeap, DynamicArray and the test data files
 - [x] Dijkstra's algorithm
-- [ ] A* search
+- [x] A* search
 - [x] Menu interface and input validation
-- [ ] Algorithm comparison
+- [x] Algorithm comparison
 
 The dataset holds 39 campus buildings and 151 pathways. It was prepared in
 early November and committed to this repository on 20 November. Building
