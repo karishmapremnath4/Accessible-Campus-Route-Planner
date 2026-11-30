@@ -1,0 +1,21 @@
+﻿Repeats per measurement: 100
+
+15 buildings, 105 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   0.107       968      0.099       670           0
+NO_STAIRS                  0.103       968      0.100       674           0
+INDOOR_PREFERRED           0.114       967      0.115       765           0
+
+25 buildings, 300 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   0.442      4225      0.466      2601           0
+NO_STAIRS                  0.440      4224      0.495      2607           0
+INDOOR_PREFERRED           0.477      4235      0.591      3160           0
+
+39 buildings, 741 pairs
+preference           dijkstra ms  explored     A* ms  explored  mismatches
+STANDARD                   1.617     15300      1.783      8380           0
+NO_STAIRS                  1.653     15304      1.866      8400           0
+INDOOR_PREFERRED           1.762     15363      2.076     10619           0
+
+checksum 325809400.000
