@@ -2,6 +2,8 @@
 #include <cctype>
 #include <iomanip>
 #include <iostream>
+#include <cmath>
+#include "route.h"
 
 static std::string trim(const std::string& s) {
     int first = 0;
@@ -24,6 +26,7 @@ void showMenu() {
               << "1. Display buildings\n"
               << "2. Find a route\n"
               << "3. Exit\n"
+              << "4. Compare algorithms\n"
               << "Choose an option: ";
 }
 
@@ -129,4 +132,24 @@ void displayRoute(const Graph& g, const RouteResult& result) {
     }
     std::cout << "Total distance: " << std::fixed << std::setprecision(0)
               << result.distance << " m\n";
+}
+
+void compareAlgorithms(const Graph& g, int start, int destination, Preference pref) {
+    RouteResult d = dijkstra(g, start, destination, pref);
+    RouteResult a = aStar(g, start, destination, pref);
+
+    std::cout << std::fixed << std::setprecision(0);
+    std::cout << "\nDijkstra: ";
+    if (d.found) std::cout << d.distance << " m";
+    else std::cout << "no route";
+    std::cout << ", buildings explored: " << d.buildingsExplored << "\n";
+
+    std::cout << "A*:       ";
+    if (a.found) std::cout << a.distance << " m";
+    else std::cout << "no route";
+    std::cout << ", buildings explored: " << a.buildingsExplored << "\n";
+
+    bool agree = d.found == a.found && (!d.found || std::fabs(d.distance - a.distance) < 1e-6);
+    std::cout << (agree ? "Both algorithms agree.\n"
+                        : "MISMATCH: the algorithms disagree.\n");
 }

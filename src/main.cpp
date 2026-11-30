@@ -29,8 +29,16 @@ int main(int argc, char* argv[]) {
             displayRoute(g, dijkstra(g, start, destination, pref));
         } else if (choice == "3") {
             break;
+        } else if (choice == "4") {
+            int start = -1;
+            int destination = -1;
+            Preference pref = STANDARD;
+            if (!getUserInput(g, start, destination, pref)) {
+                break;
+            }
+            compareAlgorithms(g, start, destination, pref);
         } else {
-            std::cout << "Please enter 1, 2 or 3.\n";
+            std::cout << "Please enter 1, 2, 3 or 4.\n";
         }
     }
     return 0;
